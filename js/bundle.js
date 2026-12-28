@@ -860,10 +860,14 @@ class TerminalSimulator {
     const line = document.createElement("div");
     if (isCmd) {
       line.className = "text-cyan-300 font-bold pt-1";
-      line.innerHTML = `<span class="text-cyan-500">WOPR:/></span> ${html}`;
+      const prompt = document.createElement("span");
+      prompt.className = "text-cyan-500";
+      prompt.textContent = "WOPR:/>";
+      line.appendChild(prompt);
+      line.appendChild(document.createTextNode(" " + html));
     } else {
       line.className = "text-slate-300 leading-relaxed";
-      line.innerHTML = html;
+      line.textContent = html;
     }
     out.appendChild(line);
     out.scrollTop = out.scrollHeight;
